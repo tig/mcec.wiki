@@ -1,7 +1,5 @@
-**By Charlie Kindel ([@ckindel on Twitter](http://www.twitter.com/ckindel))  **
+** By Charlie Kindel ([@ckindel on Twitter](http://www.twitter.com/ckindel))  **
 Copyright © 2014 [Kindel Systems](http://www.kindel.com), LLC.  
-
-Documentation
 
 [![MCE Controller_thumb[6]](http://download-codeplex.sec.s-msft.com/Download?ProjectName=mcec&DownloadId=597182 "MCE Controller_thumb[6]")](http://download-codeplex.sec.s-msft.com/Download?ProjectName=mcec&DownloadId=597181)
 
