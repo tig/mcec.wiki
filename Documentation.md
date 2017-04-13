@@ -1,7 +1,7 @@
 
 # MCE Controller Documentation
 
-Copyright © 2014 [Kindel Systems](http://www.kindel.com), LLC. Licensed under the [MIT License](http://mcec.codeplex.com/license).
+Copyright © 2017 [Kindel Systems](http://www.kindel.com), LLC. Licensed under the [MIT License](http://mcec.codeplex.com/license).
 
 By Charlie Kindel ([@ckindel on Twitter](http://www.twitter.com/ckindel))
 
