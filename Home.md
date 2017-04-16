@@ -14,10 +14,10 @@ By Charlie Kindel ([@ckindel on Twitter](http://www.twitter.com/ckindel)) -- Cop
 
 For example:  
 
-*   The command `**mcestart**` will cause the Windows Media Center application to start. This is equivalent to pressing the green button on the Windows remote control.
-*   The command `**maximize**` will cause the current window to be maximized on the display. This is equivalent to choosing the "Maximize" button on the window's window menu.
-*   The command `**chars:Hello World!**` will cause the text "Hello World" to be typed, as though it were typed on the keyboard.
-*   The command `**VK_MEDIA___NEXT_TRACK**` will cause the currently running media player app (Spotify, Windows Media Player, etc...) to jump to the next media track, just as if the user had pressed the "next track" key on the keyboard.
+*   The command `mcestart` will cause the Windows Media Center application to start. This is equivalent to pressing the green button on the Windows remote control.
+*   The command `maximize` will cause the current window to be maximized on the display. This is equivalent to choosing the "Maximize" button on the window's window menu.
+*   The command `chars:Hello World!` will cause the text "Hello World" to be typed, as though it were typed on the keyboard.
+*   The command `VK_MEDIA___NEXT_TRACK` will cause the currently running media player app (Spotify, Windows Media Player, etc...) to jump to the next media track, just as if the user had pressed the "next track" key on the keyboard.
 *   The commands that MCE Controller support is extensible through a configuration file. If it does not natively support a function you wish, you can add new commands easily.
 
 **MCE Controller** was initially developed to enable integration of a Windows based home theater PC (HTPC) into a Crestron whole-house audio/video system. However, it is general enough that others have used it within other control system that support sending text strings to a TCP/IP port. 
@@ -38,19 +38,14 @@ Below are some of the scenarios users have reported they’ve found **MCE Contro
 
 *   Can act as a TCP/IP client or server. Supports any number of simultaneous clients.
 *   Can act as a serial server listening on RS-232 COM port.
-*   Supports simulating key presses (e.g. Alt-Tab, or Win-S) with `**SendInput**` commands.
+*   Supports simulating key presses (e.g. Alt-Tab, or Win-S) with `SendInput` commands.
 *   Supports simulating the mouse.
-*   Supports simulating Windows messages (e.g. `**WM_SYSCOMMAND**_` / `_**SC___MAXIMIZE**`) with `**SendMessage**` commands.
-*   Supports simulating start process commands (e.g. run `**notepad.exe**`) with the `**StartProcess**` command.
-*   Supports simulating changing the window focus with the `**SetForegroundWindow**` command.
-*   Supports sending text (e.g. simulating typing) with the `**chars:**` command.
-*   `**MCEController.commands**` includes common Windows Media Center commands. It can easily be extended to suit your needs.
+*   Supports simulating Windows messages (e.g. `WM_SYSCOMMAND**_` / `_**SC___MAXIMIZE`) with `SendMessage` commands.
+*   Supports simulating start process commands (e.g. run `notepad.exe`) with the `StartProcess` command.
+*   Supports simulating changing the window focus with the `SetForegroundWindow` command.
+*   Supports sending text (e.g. simulating typing) with the `chars:` command.
+*   `MCEController.commands` includes common Windows Media Center commands. It can easily be extended to suit your needs.
 *   Supports running multiple instances.
 *   Can start minimized as a taskbar icon. This can be changed in Settings...
 *   Has a built-in test mode that makes it easy to send commands from an instance of MCE Controller to another.
 *   Automatically checks to see if newer versions are available.
-
-
-
-
-
