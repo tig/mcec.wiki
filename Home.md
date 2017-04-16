@@ -2,7 +2,7 @@ By Charlie Kindel ([@ckindel on Twitter](http://www.twitter.com/ckindel)) -- Cop
 
 ![MCE Controller](https://tig.github.io/mcec/Documentation_MCE%20Controller_2.png)
 
-**Download: ** 
+### Download: 
 
 [Click Here To download the Latest MCE Controller Installer.](https://tig.github.io/mcec/MCEController%20Setup.exe)
 
