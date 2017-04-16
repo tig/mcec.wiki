@@ -70,7 +70,7 @@ MCE Controller can act as either a TCP/IP client or server (it can actually oper
 
 The Client tab in the Settings dialog controls **MCE Controller’s** TCP/IP client functionality. When acting as a client, **MCE Controller** will repeatedly try to connect to the specified port on the specified host and wait for commands to be sent from the host. **MCE Controller** sends nothing to the host.
 
-[![Client](http://download-codeplex.sec.s-msft.com/Download?ProjectName=mcec&DownloadId=811482 "Client")](http://download-codeplex.sec.s-msft.com/Download?ProjectName=mcec&DownloadId=811481)
+[![Client](https://tig.github.io/mcec/Documentation_Client_2.png "Client")](https://tig.github.io/mcec/Documentation_Client_2.png)
 
 *   Enable Client. This checkbox enables or disables the TCP/IP client functionality. If enabled, the followings settings apply:
 *   Host. This is the IP address or host name of the server **MCE Controller** is to connect to.
@@ -84,7 +84,7 @@ The Server tab in the Settings dialog controls **MCE Controller’s** TCP/IP ser
 
 In server mode, **MCE Controller** supports any number of multiple-simultaneous connections.
 
-[![Server](http://download-codeplex.sec.s-msft.com/Download?ProjectName=mcec&DownloadId=811484 "Server")](http://download-codeplex.sec.s-msft.com/Download?ProjectName=mcec&DownloadId=811483)
+[![Server](https://tig.github.io/mcec/Documentation_Server_2.png "Server")](https://tig.github.io/mcec/Documentation_Server_2.png)
 
 *   Enable Server. This checkbox enables or disables the TCP/IP server functionality. If enabled, the followings settings apply:
 *   Port. This is the port that **MCE Controller** will listen on.
@@ -94,7 +94,7 @@ In server mode, **MCE Controller** supports any number of multiple-simultaneous 
 
 The Serial Server tab in the Settings dialog controls **MCE Controller’s** serial port (RS-232) functionality. When the Serial Server is enabled, **MCE Controller** will open the specified COM port (e.g. COM1) and wait commands to be sent.
 
-[![Serial](http://download-codeplex.sec.s-msft.com/Download?ProjectName=mcec&DownloadId=811486 "Serial")](http://download-codeplex.sec.s-msft.com/Download?ProjectName=mcec&DownloadId=811485)
+[![Serial](https://tig.github.io/mcec/Documentation_Serial_2.png "Serial")](https://tig.github.io/mcec/Documentation_Serial_2.png)
 
 *   Enable Server. This checkbox enables or disables the Serial Server functionality. It is disabled by default. If enabled, the followings settings apply:
 *   Port. This is the serial port that **MCE Controller** will listen on (e.g. COM1).
@@ -109,15 +109,13 @@ The Serial Server tab in the Settings dialog controls **MCE Controller’s** ser
 
 Check the _Show "send command" window_ checkbox in the Client settings and as soon as **MCE Controller** connects to a server instance the _Send Command_ window will appear.
 
-[![Commands](http://download-codeplex.sec.s-msft.com/Download?ProjectName=mcec&DownloadId=811488 "Commands")](http://download-codeplex.sec.s-msft.com/Download?ProjectName=mcec&DownloadId=811487)
+[![Commands](https://tig.github.io/mcec/Documentation_Commands_2.png "Commands")](https://tig.github.io/mcec/Documentation_Commands_2.png)
 
 ### Using PUTTY
 
 PuTTY is a free terminal emulator (and Telnet and SSH client). It works well for testing MCE Controller. You can download [PuTTY here](http://www.chiark.greenend.org.uk/~sgtatham/putty/).
 
 #### Using PUTTY to test TCP/IP interactions
-
-![Using PUTTY over TCP/IP](http://i.imgur.com/PwXOX.png)
 
 1.  Run PUTTY.EXE
 2.  Set _Host Name_ to _localhost_ (or the network name of the PC running MCE Controller
@@ -145,7 +143,7 @@ The following command types are supported by **MCE Controller**:
 *   **Mouse** - Sends mouse movement and button actions.
 *   **Built-In** - Single characters, `VK_` codes, `chars:`, `shiftdown:`, `shiftup:,` and `mcec:.`
 
-**MCE Controller** includes a set of pre-defined commands for controlling Windows Media Center as well as standard keyboard input. Pre-defined commands can be found in the built-in .commands file [here](https://mcec.codeplex.com/SourceControl/latest#Resources/MCEControl.commands) (see the section titled “Defining Your Own Commands” below for instructions on how to change the commands **MCE Controller** supports).
+**MCE Controller** includes a set of pre-defined commands for controlling Windows Media Center as well as standard keyboard input. Pre-defined commands can be found in the built-in .commands file [here](https://github.com/tig/mcec/blob/master/Resources/MCEControl.commands) (see the section titled “Defining Your Own Commands” below for instructions on how to change the commands **MCE Controller** supports).
 
 **MCE Controller** commands are _not_ case-sensitive. Thus `VK_UP` is equivalent to `vk_up` and `shutdown` is equivalent to `ShutDown`.
 
@@ -244,7 +242,7 @@ Values returned by commands in **MCE Controller** are of the format “command=v
 
 ## Defining Your Own Commands
 
-MCE Controller has a set of over 250 built-in commands. You can see how they are defined [here](https://mcec.codeplex.com/SourceControl/latest#Resources/MCEControl.commands). You can override or augment this set by creating a file named `MCEControl.commands` file and putting it in the same directory as the program executable.
+MCE Controller has a set of over 250 built-in commands. You can see how they are defined [here](https://github.com/tig/mcec/blob/master/Resources/MCEControl.commands). You can override or augment this set by creating a file named `MCEControl.commands` file and putting it in the same directory as the program executable.
 
 In previous versions the default commands were stored in a file named `MCEControl.commands` and MCE Controller required this file to be present to work. As of version 8.4, the default commands are built-in to the program itself. `MCEControl.commands` is still supported, but is optional. If a `MCEControl.commands` file is found in the working directory when MCE Controller starts any commands it defines will add to and over-ride matching built-in commands.
 
@@ -368,4 +366,5 @@ Also, you may find that `greenbutton` is a better function than `mcestart` becau
 *   Version 1.8.1 (January 1, 2013) - Updated links for CodePlex. Fixed crashing bug on exit.
 *   Version 1.8.4 (March, 2014) - New icon by [http://guillendesign.deviantart.com/](http://guillendesign.deviantart.com/), Minor menu tweaks, MCEControl.commands is now an optional file. The previously defined set of commands from older builds are now built into the program. If a MCEControl.commands file is present it will add to and override these pre-defined commands. Upgrades and un-installs will no longer overwrite or delete the MCEControl.commands file.
 *   Version 1.8.6 (May, 2014) – Internal commands can be disabled via a registry key. Fixed bug when client forcibly closed socket. Added logging.
+*   Version 1.9.0 (April 15, 2017) - Moved from Codeplex to GitHub. 
 
