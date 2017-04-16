@@ -6,7 +6,11 @@ By Charlie Kindel ([@ckindel on Twitter](http://www.twitter.com/ckindel)) -- Cop
 
 ## Download
 
-[Click Here To download the Latest MCE Controller Installer.](https://tig.github.io/mcec/MCEController%20Setup.exe)
+[Click Here To download the Latest MCE Controller Installer](https://tig.github.io/mcec/MCEController%20Setup.exe)
+
+## Documentation
+
+[Read full documentation here.](https://github.com/tig/mcec/wiki/Documentation)
 
 ## Overview
 
