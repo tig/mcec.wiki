@@ -46,12 +46,11 @@ For many applications, emitting the Media Center IR commands will suffice. Howev
 
 ## Installation
 
-Important Note: **MCE Controller** requires the .NET Framework 4.5\. Go to [http://www.microsoft.com/net](http://www.microsoft.com/net) to ensure you have this installed before running **MCE Controller**.
+Important Note: **MCE Controller** requires the .NET Framework 4.5+\. Go to [http://www.microsoft.com/net](http://www.microsoft.com/net) to ensure you have this installed before running **MCE Controller**.
 
-To install, simply run the `MCEController 1.x.x Setup.exe` to install. The following files will be installed in the directory you choose and a start menu item will be added. You can un-install **MCE Controller** either via add/remove programs or by using the uninstall icon in the **MCE Controller** start menu group.
+To install, simply run the `MCEController Setup.exe` to install. The following files will be installed in the directory you choose and a start menu item will be added. You can un-install **MCE Controller** either via add/remove programs or by using the uninstall icon in the **MCE Controller** start menu group.
 
 *   `MCEControl.exe`
-*   <font face="monospace">HtmlAgilityPack.dll</font>
 
 When **MCE Controller** runs, it defaults to showing itself as only a taskbar icon. Double clicking on the taskbar icon will show the configuration/status window.
 
@@ -59,7 +58,7 @@ If you would like it to show it’s configuration/status window upon startup, un
 
 ## Settings
 
-[![Settings](http://download-codeplex.sec.s-msft.com/Download?ProjectName=mcec&DownloadId=811480 "Settings")](http://download-codeplex.sec.s-msft.com/Download?ProjectName=mcec&DownloadId=811479)
+[![Settings](https://tig.github.io/mcec/Documentation_Settings_2.png "Settings")](https://tig.github.io/mcec/Documentation_Settings_2.png)
 
 Configuration settings are stored in a file that will be created in the `%APPDATA%\Roaming\Kindel Systems\MCE Controller` directory when MCE Controller is first run. The configuration settings file is named `MCEControl.settings`.
 
