@@ -143,7 +143,7 @@ The following command types are supported by **MCE Controller**:
 *   **Mouse** - Sends mouse movement and button actions.
 *   **Built-In** - Single characters, `VK_` codes, `chars:`, `shiftdown:`, `shiftup:,` and `mcec:.`
 
-**MCE Controller** includes a set of pre-defined commands for controlling Windows Media Center as well as standard keyboard input. Pre-defined commands can be found in the built-in .commands file [here](https://github.com/tig/mcec/blob/master/Resources/MCEControl.commands) (see the section titled “Defining Your Own Commands” below for instructions on how to change the commands **MCE Controller** supports).
+**MCE Controller** includes a set of pre-defined commands for controlling Windows Media Center as well as standard keyboard input. Pre-defined commands can be viewed in the built-in .commands file which is embedded into the MCE Controller executiable [here](https://github.com/tig/mcec/blob/master/Resources/MCEControl.commands). See the section titled “Defining Your Own Commands” below for instructions on how to add or change the commands **MCE Controller** supports.
 
 **MCE Controller** commands are _not_ case-sensitive. Thus `VK_UP` is equivalent to `vk_up` and `shutdown` is equivalent to `ShutDown`.
 
@@ -244,7 +244,11 @@ Values returned by commands in **MCE Controller** are of the format “command=v
 
 MCE Controller has a set of over 250 built-in commands. You can see how they are defined [here](https://github.com/tig/mcec/blob/master/Resources/MCEControl.commands). You can override or augment this set by creating a file named `MCEControl.commands` file and putting it in the same directory as the program executable.
 
-In previous versions the default commands were stored in a file named `MCEControl.commands` and MCE Controller required this file to be present to work. As of version 8.4, the default commands are built-in to the program itself. `MCEControl.commands` is still supported, but is optional. If a `MCEControl.commands` file is found in the working directory when MCE Controller starts any commands it defines will add to and over-ride matching built-in commands.
+A sample `MCEControl.commands` file is in the MCE Controller source code here:
+
+https://github.com/tig/mcec/blob/master/Example.MCEControl.commands
+
+If a `MCEControl.commands` file is found in the working directory when MCE Controller starts any commands it defines will add to and over-ride matching built-in commands.
 
 Create a new file named MCEControl.commands and put it in the same directory as the MCE Controller EXE file.
 
