@@ -131,8 +131,9 @@ PuTTY supports connecting via serial ports. The usage is the same as in the TCP/
 
 ## Commands
 
-MCE Controller works with **Commands**. Commands are text strings like `greenbutton`, `hibernate`, and `winkey`. Each command has a **Type**. When **MCE Controller** receives a command it causes an action to happen on the PC it is running on. The action taken is dependent on the type of command and the parameters set for that command.
+MCE Controller works with **Commands**. Commands are text strings like `greenbutton`, `hibernate`, and `winkey` tha MCE Controller listens to and acts on. Each command has a **Type**. When **MCE Controller** receives a command it causes an action to happen on the PC it is running on. The action taken is dependent on the type of command and the parameters set for that command.
 
+### Types
 The following command types are supported by **MCE Controller**:
 
 *   **StartProcess** - Starts the specified process. Can specify the path to an executable, shortcut, or a URI. Supports embedded `nextCommand` elements allowing other form of MCE Controller commands to be invoke after the process starts.
@@ -143,13 +144,15 @@ The following command types are supported by **MCE Controller**:
 *   **Mouse** - Sends mouse movement and button actions.
 *   **Built-In** - Single characters, `VK_` codes, `chars:`, `shiftdown:`, `shiftup:,` and `mcec:.`
 
+### Built-in Commands
+
 **MCE Controller** includes a set of pre-defined commands for controlling Windows Media Center as well as standard keyboard input. Pre-defined commands can be viewed in the built-in .commands file which is embedded into the MCE Controller executiable [here](https://github.com/tig/mcec/blob/master/Resources/MCEControl.commands). See the section titled “Defining Your Own Commands” below for instructions on how to add or change the commands **MCE Controller** supports.
 
 **MCE Controller** commands are _not_ case-sensitive. Thus `VK_UP` is equivalent to `vk_up` and `shutdown` is equivalent to `ShutDown`.
 
 The following describes the Built-In commands that are supported:
 
-### All Windows virtual key codes
+### Windows Virtual Key Code Commands
 
 Any Windows virtual key code is supported by default. The form of the commands are `VK_<key name>`. For example you can send **MCE Controller** any of the following commands and the corresponding key press will be simulated.
 
@@ -164,11 +167,11 @@ If you want a keystroke that includes a shift modifier (e.g. `Win-D` or `Ctrl-G`
 
 You can find a list of all Window's virtual key codes on [this MSDN page](http://msdn.microsoft.com/en-us/library/dd375731.aspx)
 
-### Any single character
+### Any Single Character Commmands
 
 This is equivalent to a single key press of a key on the keyboard. For example `a` will result in the A key being pressed. `1` will result in the `1` key being pressed. There is no difference between sending `a` and `A`. Use `shiftdown:/shiftup:` to simulate the pressing of the shift, control, alt, and windows keys.
 
-### Shiftdown/up Commands
+### Shift Down/Up Commands
 
 To simulate a key down event for one of the modifiers keys (shift, control, alt, and the Windows key) send a `shiftdown:` or `shiftup:` command. The syntax is:
 
@@ -240,9 +243,9 @@ The following commands control **MCE Controller** itself:
 
 Values returned by commands in **MCE Controller** are of the format “command=value” where command is the command to the left of the command prefix (mcec:).
 
-## Defining Your Own Commands
+### Defining Your Own Commands
 
-MCE Controller has a set of over 250 built-in commands. You can see how they are defined [here](https://github.com/tig/mcec/blob/master/Resources/MCEControl.commands). You can override or augment this set by creating a file named `MCEControl.commands` file and putting it in the same directory as the program executable.
+MCE Controller supports over 250 built-in commands. You can see how they are defined [here](https://github.com/tig/mcec/blob/master/Resources/MCEControl.commands). You can override or augment this set by creating a file named `MCEControl.commands` file and putting it in the same directory as the program executable (Use the `File.Open commands file...` menu to find the .EXE file location on your machine.
 
 A sample `MCEControl.commands` file is in the MCE Controller source code here:
 
@@ -263,7 +266,7 @@ Create a new file named MCEControl.commands and put it in the same directory as 
 
 **Note on case sensitivity**: In the `MCEControl.commands` file, all XML element and attribute names are case-sensitive. E.g. ‘ctrl’ is NOT the same as ‘Ctrl’.  The commands themselves (the values of Cmd attributes) are NOT case-sensitive. E.g. ‘MonitorOff’ will be treated the same as ‘monitoroff’.
 
-### SendInput Commands
+#### SendInput Commands
 
 `SendInput` commands send keystrokes. Any combination of shift, ctrl, alt, and left/right Windows keys can be used with any "virtual key code". See the `winuser.h` file in the Windows SDK or [this MSDN page](http://msdn.microsoft.com/en-us/library/dd375731.aspx) for a definition of all standard `VK_` codes. **MCE Controller** understands key codes in hex (e.g. `0x2a`) or decimal format, or as a `VK_` name. **MCE Controller** uses the Windows `SendInput()` API to send keystrokes. Keystrokes go to the foreground window.
 
@@ -277,7 +280,7 @@ This example causes a Windows-X to be simulated, which causes the Windows 8 "exp
 
      <SendInput Cmd="winx" vk="VK_X" Win="true"/>
 
-### SendMessage Commands
+#### SendMessage Commands
 
 `SendMessage` commands are just that. They cause **MCE Controller** to send a Windows message using the `SendMessage()` API to the foreground window if no class name is specified, or to a particular window if that window’s class is specified. `Msg`, `wParam`, and `lParam` must be specified in decimal (not hex!).
 
@@ -295,7 +298,7 @@ These commands might be useful in some scenarios:
 
 See the [MSDN documentation](http://msdn.microsoft.com/en-us/library/ms646360(v=VS.85).aspx) for more `WM_SYSCOMMAND` possibilities.
 
-### StartProcess Commands
+#### StartProcess Commands
 
 `StartProcess` commands start processes. Process commands support chaining using the `nextCommand` element. The embedded command will be executed after the started application starts processing windows’ messages.
 
@@ -305,7 +308,7 @@ For example, the following launches Media Center and maximizes it:
         <nextCommand xsi:type="SendMessage" ClassName="ehshell" Msg="274" wParam="61488" lParam="0" />
     </StartProcess>
 
-### Shutdown Commands
+#### Shutdown Commands
 
 The supported shutdown commands are self-explanatory.
 
@@ -315,7 +318,7 @@ The supported shutdown commands are self-explanatory.
     <Shutdown Cmd="standby" Type="standby"/>
     <Shutdown Cmd="hibernate" Type="hibernate"/>
 
-### SetForgroundWindow Commands
+#### SetForgroundWindow Commands
 
 The `SetForegroundWindow` command sets the specified window (using the window’s class name) to the foreground.
 
@@ -327,7 +330,7 @@ Note that **MCE Controller** supports the `chars:`, `shiftup:`, and `shiftdown:`
 
 Also note that you should not make commands a single character or it will interfere with the ability to simulate individual character key presses.
 
-### Disabling All Internal Commands
+#### Disabling All Internal Commands
 
 You can force MCE Controller to only listen to and act on commands defined in the MCEControl.commands file. To do this use the Windows registry editor to create the `HKEY_LOCAL_MACHINE\SOFTWARE\Kindel Systems\MCE Controller` registry key and set <font face="Courier New">DisableInternalCommands</font> (a DWORD value) to anything other than 0.
 
