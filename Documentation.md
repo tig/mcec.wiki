@@ -5,6 +5,7 @@ Copyright © 2017 [Kindel Systems](http://www.kindel.com), LLC. Licensed under t
 
 By Charlie Kindel ([@ckindel on Twitter](http://www.twitter.com/ckindel))
 
+![Main Window](https://github.com/tig/mcec/blob/develop/docs/mainwindow.png?raw=true)
 ## Overview
 
 **MCE Controller** lets you control a Windows HTPC (or any PC) over the network. It runs in the background listening on the network (or serial port) for commands. It then translates those commands into actions such as keystrokes, text input, and the starting of programs. Any remote control, home control system, or application that can send text strings via TCP/IP or a serial port can use **MCE Controller** to control a Windows PC.
